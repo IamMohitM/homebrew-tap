@@ -1,0 +1,35 @@
+# Once a day, points the cask at the latest Flit release. To do it straight away: Actions > Update > Run workflow.
+name: Update
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Update the cask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/update.sh
+
+      - name: Push
+        run: |
+          if git diff --quiet; then exit 0; fi
+          version="$(sed -nE 's/^  version "(.*)"/\1/p' Casks/flit.rb)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update Flit to $version"
+          git push
