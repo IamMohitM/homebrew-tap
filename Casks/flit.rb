@@ -1,6 +1,6 @@
 cask "flit" do
-  version "1.0.2"
-  sha256 "e4c2f87b9b54384a36fab259a72d85765802cfba218d0321e0bcda9267621162"
+  version "1.0.3"
+  sha256 "e7a78922c317dc2cd8be140c63baa403316345000a8c5b581306a67700552dde"
 
   url "https://github.com/IamMohitM/flit/releases/download/v#{version}/Flit.dmg"
   name "Flit"
